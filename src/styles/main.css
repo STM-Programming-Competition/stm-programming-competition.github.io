@@ -596,6 +596,21 @@ button,a { touch-action:manipulation; }
   line-height: 1.75;
 }
 
+/* Larger reading text with tighter spacing across the rules page. */
+#app [data-screen="rules"] .selected-track-description,
+#app [data-screen="rules"] .rule-grid dd,
+#app [data-screen="rules"] #faq details p,
+#app [data-screen="rules"] #past p { font-size:16px; line-height:1.65; }
+#app [data-screen="rules"] .rule-grid dt,
+#app [data-screen="rules"] #faq summary { font-size:16px; line-height:1.5; }
+#app [data-screen="rules"] .track-picker { margin-bottom:20px; }
+#app [data-screen="rules"] .selected-track-description { margin-bottom:18px; }
+#app [data-screen="rules"] .rule-grid { gap:12px; margin-top:16px !important; }
+#app [data-screen="rules"] .rule-grid > div { padding:20px !important; }
+#app [data-screen="rules"] .rule-grid dt { margin-bottom:7px; }
+#app [data-screen="rules"] #faq summary { padding:16px 6px !important; }
+#app [data-screen="rules"] #faq details p { padding:0 10px 18px 24px; }
+
 /* 11. Responsive */
 @media (max-width: 768px) {
   [data-screen="rules"] .subpage-title {
@@ -621,6 +636,8 @@ button,a { touch-action:manipulation; }
   [data-screen="rules"] .rule-grid > div {
     padding: 18px !important;
   }
+  #app [data-screen="rules"] .rule-grid > div { padding:16px !important; }
+  #app [data-screen="rules"] #faq details p { padding-left:6px; }
 }
 
 /* ==========================================

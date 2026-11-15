@@ -10,9 +10,9 @@
 #app .signal-art .editor-lights i{width:8px;height:8px;border-radius:50%;background:#ef4c32}
 #app .signal-art .editor-lights i:nth-child(2){background:#e7b126}
 #app .signal-art .editor-lights i:nth-child(3){background:#5797f3}
-#app .signal-art .code{font:22px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+#app .signal-art .code{font:22px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;-webkit-text-size-adjust:none;text-size-adjust:none}
 #app .signal-art .code-row{display:block;height:33px}
-#app .signal-art .caret{display:inline-block;height:22px;width:2px;vertical-align:-3px;background:#d94d32;animation:hero-caret 1s steps(2,end) infinite}
+#app .signal-art .caret{display:inline-block;height:1em;width:2px;vertical-align:-0.15em;background:#d94d32;animation:hero-caret 1s steps(2,end) infinite}
 #app .signal-art .flow{fill:none;stroke:#e05232;stroke-width:6;stroke-linecap:round;stroke-dasharray:14 260;animation:hero-flow 3s linear infinite}
 #app .signal-art .breath{transform-box:fill-box;transform-origin:center;animation:hero-core 2.8s ease-in-out infinite}
 #app .competition-board{grid-area:info;z-index:2;background:#fff;border:1px solid #bdcfea;border-radius:13px;padding:17px 16px 7px;display:flex;flex-direction:column;min-width:0}
@@ -41,3 +41,4 @@
 
 
 @media(max-width:760px){#app .prospectus .signal-hero,#app .prospectus .signal-hero.section-fold-target{padding-top:76px}}
+@media(max-width:680px){#app .signal-hero .hero-motion{display:none}#app .prospectus .signal-hero,#app .prospectus .signal-hero.section-fold-target{padding-top:30px}}
