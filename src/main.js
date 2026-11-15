@@ -76,12 +76,19 @@ function render() {
   });
   $$('[data-section]').forEach((link) => {
     link.href = formatRoute({ ...route, page: 'rules', section: link.dataset.section });
+    if (route.page === 'rules' && link.dataset.section === (route.section || 'competition')) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
   $$('[data-language]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.language === route.language)));
   $$('[data-select-track]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.selectTrack === rememberedTrack)));
   $('.selected-track').textContent = rememberedTrack === 'b' ? text.trackB : text.trackA;
   $('.selected-track-role').textContent = rememberedTrack === 'b' ? text.trackBRole : text.trackARole;
   $('.selected-track-description').textContent = rememberedTrack === 'b' ? text.trackBDescription : text.trackADescription;
+  $$('[data-track-rule]').forEach((element) => {
+    const key = element.dataset.trackRule;
+    const trackKey = rememberedTrack === 'b' ? `vip${key[0].toUpperCase()}${key.slice(1)}` : key;
+    element.textContent = text[trackKey];
+  });
   $('.primary-nav').setAttribute('aria-label', text.mainNav);
   $('.language').setAttribute('aria-label', text.languageLabel);
   $('.language').dataset.locale = route.language;
@@ -217,7 +224,7 @@ $('.track-picker').addEventListener('keydown', (event) => {
 });
 
 /* ==========================================
-   SECTION FOLDING + SCROLL PARALLAX
+   SECTION FOLDING
    ========================================== */
 
 // Only target the main sections of each page.
@@ -273,702 +280,122 @@ const sectionDefinitions = [
   }
 ];
 
-const sectionFolds = [];
-let foldScrollFrame = 0;
-
-// Create folding controls without rewriting HTML.
-function initSectionFolds() {
-  sectionDefinitions.forEach((definition, index) => {
-    const article = document.querySelector(
-      `[data-screen="${definition.page}"]`
-    );
-
-    const section = article?.querySelector(
-      `:scope > ${definition.selector}`
-    );
-
-    if (!section) {
-      console.warn(
-        "Section not found:",
-        definition.page,
-        definition.selector
-      );
-      return;
-    }
-
-    // Prevent duplicate controls.
-    if (section.dataset.foldReady === "true") return;
-
-    section.dataset.foldReady = "true";
-    section.classList.add("section-fold-target");
-
-    if (!section.id) {
-      section.id = `fold-section-${index}`;
-    }
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "section-fold-toggle";
-    button.setAttribute("aria-controls", section.id);
-    button.setAttribute("aria-expanded", "true");
-
-    const title = document.createElement("span");
-    title.className = "section-fold-title";
-
-    const symbol = document.createElement("span");
-    symbol.className = "section-fold-symbol";
-    symbol.setAttribute("aria-hidden", "true");
-    symbol.textContent = "−";
-
-    button.append(title, symbol);
-    section.before(button);
-
-    const entry = {
-      definition,
-      section,
-      button,
-      title,
-      symbol,
-      animating: false
-    };
-
-    sectionFolds.push(entry);
-
-    button.addEventListener("click", () => {
-      if (entry.animating) return;
-      setSectionExpanded(entry, section.hidden);
-    });
+// Desktop stays an open prospectus; folding controls exist only on phones.
+const mobileSections = window.matchMedia('(max-width: 680px)');
+const faqDetails = $$('#faq details');
+const mobileFaqState = new Map(faqDetails.map(details => [details, details.open]));
+faqDetails.forEach(details => {
+  details.addEventListener('toggle', () => {
+    if (mobileSections.matches) mobileFaqState.set(details, details.open);
   });
+  details.querySelector('summary').addEventListener('click', event => {
+    if (!mobileSections.matches) event.preventDefault();
+  });
+});
+const sectionFolds = sectionDefinitions.map((definition, index) => {
+  const section = $(`[data-screen="${definition.page}"] > ${definition.selector}`);
+  if (!section.id) section.id = `fold-section-${index}`;
+  return { definition, section, expanded: true, button: null, animation: null };
+});
 
-  updateSectionFoldLabels();
-  requestSectionParallax();
+function finishSectionAnimation(entry) {
+  entry.animation?.cancel();
+  entry.animation = null;
 }
 
-// Expand or collapse an existing section.
-async function setSectionExpanded(
-  entry,
-  expand,
-  animate = true
-) {
-  if (entry.animating) return;
+async function setSectionExpanded(entry, expand, animate = true) {
+  finishSectionAnimation(entry);
+  const { section, button } = entry;
+  entry.expanded = expand;
+  button?.setAttribute('aria-expanded', String(expand));
+  if (button) button.querySelector('.section-fold-symbol').textContent = expand ? '−' : '+';
 
-  const { section, button, symbol } = entry;
-
-  button.setAttribute("aria-expanded", String(expand));
-  symbol.textContent = expand ? "−" : "+";
-
-  const shouldAnimate =
-    animate &&
-    !reducedMotion.matches &&
-    typeof section.animate === "function";
-
-  if (!shouldAnimate) {
+  if (!animate || reducedMotion.matches || typeof section.animate !== 'function') {
     section.hidden = !expand;
-    requestSectionParallax();
     return;
   }
 
-  entry.animating = true;
-
-  if (expand) section.hidden = false;
-
-  const frames = expand
-    ? [
-        {
-          opacity: 0,
-          clipPath: "inset(0 0 100% 0)"
-        },
-        {
-          opacity: 1,
-          clipPath: "inset(0 0 0 0)"
-        }
-      ]
-    : [
-        {
-          opacity: 1,
-          clipPath: "inset(0 0 0 0)"
-        },
-        {
-          opacity: 0,
-          clipPath: "inset(0 0 100% 0)"
-        }
-      ];
-
-  const animation = section.animate(frames, {
-    duration: 300,
-    easing: "cubic-bezier(.2,.75,.2,1)",
-    fill: "forwards"
+  section.hidden = false;
+  const open = { opacity: 1, clipPath: 'inset(0 0 0 0)' };
+  const closed = { opacity: 0, clipPath: 'inset(0 0 100% 0)' };
+  const animation = section.animate(expand ? [closed, open] : [open, closed], {
+    duration: 300, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards',
   });
-
-  try {
-    await animation.finished;
-  } catch {
-    // The animation may be interrupted.
-  }
-
-  if (!expand) section.hidden = true;
-
-  animation.cancel();
-  entry.animating = false;
-
-  requestSectionParallax();
+  entry.animation = animation;
+  try { await animation.finished; } catch { return; }
+  if (entry.animation !== animation) return;
+  section.hidden = !expand;
+  finishSectionAnimation(entry);
 }
 
-// Update folding titles when the language changes.
 function updateSectionFoldLabels() {
-  const language = route.language === "zh" ? "zh" : "en";
-
-  sectionFolds.forEach((entry) => {
-    entry.title.textContent =
-      entry.definition[language];
+  sectionFolds.forEach(({ definition, button }) => {
+    if (button) button.querySelector('.section-fold-title').textContent = definition[route.language];
   });
 }
 
-// Restore collapsed sections when following
-// Rules / FAQ / Past Problems navigation links.
+function syncSectionFolds() {
+  faqDetails.forEach(details => {
+    details.open = !mobileSections.matches || mobileFaqState.get(details);
+    const summary = details.querySelector('summary');
+    if (mobileSections.matches) summary.removeAttribute('tabindex');
+    else summary.setAttribute('tabindex', '-1');
+  });
+  sectionFolds.forEach(entry => {
+    const { section, definition } = entry;
+    finishSectionAnimation(entry);
+    if (!mobileSections.matches) {
+      if (entry.button?.contains(document.activeElement)) {
+        $('#main-content').focus({ preventScroll: true });
+      }
+      entry.button?.remove();
+      entry.button = null;
+      section.classList.remove('section-fold-target');
+      section.hidden = false;
+      return;
+    }
+    section.classList.add('section-fold-target');
+    if (!entry.button) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'section-fold-toggle';
+      button.setAttribute('aria-controls', section.id);
+      const title = document.createElement('span');
+      title.className = 'section-fold-title';
+      title.textContent = definition[route.language];
+      const symbol = document.createElement('span');
+      symbol.className = 'section-fold-symbol';
+      symbol.setAttribute('aria-hidden', 'true');
+      button.append(title, symbol);
+      button.addEventListener('click', () => setSectionExpanded(entry, !entry.expanded));
+      section.before(button);
+      entry.button = button;
+    }
+    setSectionExpanded(entry, entry.expanded, false);
+  });
+  if (route.page === 'rules' && route.section) openLinkedSection(route.section);
+}
+
 function openLinkedSection(sectionId) {
-  const entry = sectionFolds.find(
-    (item) => item.section.id === sectionId
-  );
-
-  if (entry && entry.section.hidden) {
-    setSectionExpanded(entry, true, false);
-    return true;
-  }
-
-  return false;
+  const entry = sectionFolds.find(item => item.section.id === sectionId);
+  if (!mobileSections.matches || !entry || (entry.expanded && !entry.animation)) return false;
+  setSectionExpanded(entry, true, false);
+  return true;
 }
 
-// Light scroll parallax.
-// Uses the CSS translate property to avoid overriding
-// existing transform animations.
-function updateSectionParallax() {
-  foldScrollFrame = 0;
+// Open the target before the site's normal navigation positions the viewport.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-section]');
+  if (link) openLinkedSection(link.dataset.section);
+}, true);
 
-  if (reducedMotion.matches) return;
-
-  const visibleSections = sectionFolds.filter((entry) => {
-    const article = entry.section.closest("[data-screen]");
-
-    return (
-      article &&
-      !article.hidden &&
-      !entry.section.hidden
-    );
-  });
-
-  visibleSections.forEach((entry, index) => {
-    const section = entry.section;
-    const rect = section.getBoundingClientRect();
-    const viewport = window.innerHeight || 1;
-
-    if (rect.bottom < 0 || rect.top > viewport) {
-      return;
-    }
-
-    const relativePosition =
-      (rect.top + rect.height / 2 - viewport / 2) /
-      viewport;
-
-    const depth = 4 + (index % 3) * 2;
-
-    const shift = Math.max(
-      -10,
-      Math.min(10, -relativePosition * depth)
-    );
-
-    section.style.setProperty(
-      "--fold-parallax-y",
-      `${shift.toFixed(1)}px`
-    );
-    entry.button.style.setProperty(
-  "--fold-parallax-y",
-  `${shift.toFixed(1)}px`
-);
-  });
-}
-
-function requestSectionParallax() {
-  if (foldScrollFrame) return;
-
-  foldScrollFrame = requestAnimationFrame(
-    updateSectionParallax
-  );
-}
-
-// Open Rules sections before normal navigation runs.
-document.addEventListener(
-  "click",
-  (event) => {
-    const link = event.target.closest(
-      "a[data-section]"
-    );
-
-    if (link) {
-      openLinkedSection(link.dataset.section);
-    }
-  },
-  true
-);
-
-// Handle route changes, including browser back/forward.
-window.addEventListener("hashchange", () => {
+window.addEventListener('hashchange', () => {
   updateSectionFoldLabels();
-
-  const current = parseRoute(
-    window.location.hash,
-    route.language
-  );
-
-  if (current.page === "rules" && current.section) {
-    const wasClosed = openLinkedSection(current.section);
-
-    if (wasClosed) {
-      requestAnimationFrame(() => {
-        document.getElementById(
-          current.section
-        )?.scrollIntoView({
-          behavior: reducedMotion.matches
-            ? "instant"
-            : "smooth",
-          block: "start"
-        });
-      });
-    }
+  if (route.page === 'rules' && route.section && openLinkedSection(route.section)) {
+    document.getElementById(route.section)?.scrollIntoView({
+      behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start',
+    });
   }
-
-  requestSectionParallax();
 });
-
-window.addEventListener(
-  "scroll",
-  requestSectionParallax,
-  { passive: true }
-);
-
-window.addEventListener(
-  "resize",
-  requestSectionParallax
-);
-
-// Start the enhancement after the original site setup.
-initSectionFolds();
-
-/* ==========================================
-   INERTIAL TEXT SCROLL LAG
-   ========================================== */
-
-
-/* ======================================
-   SMOOTH TEXT SCROLL LAG
-   ====================================== */
-
-function initTextScrollLag() {
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  // Text moves; cards and borders stay still.
-  const selectors = [
-    '[data-screen="home"] .hero h1',
-    '[data-screen="home"] .hero-description',
-    '[data-screen="home"] .section-heading h2',
-    '[data-screen="home"] .awards-section h2',
-
-    '[data-screen="rules"] .subpage-title h1',
-    '[data-screen="rules"] .subpage-title p',
-    '[data-screen="rules"] .selected-track',
-    '[data-screen="rules"] .selected-track-description',
-    '[data-screen="rules"] .rule-grid dt',
-    '[data-screen="rules"] .rule-grid dd',
-
-    '[data-screen="about"] .subpage-title h1',
-    '[data-screen="about"] .story-timeline h3',
-    '[data-screen="about"] .story-timeline p',
-    '[data-screen="about"] .person-card h4',
-    '[data-screen="about"] .person-bio'
-  ];
-
-  const elements = [
-    ...document.querySelectorAll(selectors.join(","))
-  ];
-
-  elements.forEach(element => {
-    element.classList.add("scroll-lag-text");
-  });
-
-  let previousScroll = window.scrollY;
-  let velocity = 0;
-  let displacement = 0;
-  let frame = 0;
-
-  // Animation parameters
-  const strength = 0.35;
-  const damping = 0.78;
-  const follow = 0.18;
-  const maxOffset = 14;
-
-  function reset() {
-    velocity = 0;
-    displacement = 0;
-    previousScroll = window.scrollY;
-
-    elements.forEach(element => {
-      element.style.removeProperty("--scroll-lag-y");
-    });
-  }
-
-  function animate() {
-    frame = 0;
-
-    if (reducedMotion.matches) {
-      reset();
-      return;
-    }
-
-    velocity *= damping;
-    displacement += (velocity - displacement) * follow;
-
-    const offset = Math.max(
-      -maxOffset,
-      Math.min(maxOffset, displacement)
-    );
-
-    elements.forEach(element => {
-      const page = element.closest("[data-screen]");
-      const panel = element.closest(".section-fold-target");
-
-      if (page?.hidden || panel?.hidden) {
-        element.style.removeProperty("--scroll-lag-y");
-        return;
-      }
-
-      const isHeading = element.matches("h1,h2,h3,h4");
-      const depth = isHeading ? 1 : 0.6;
-
-      element.style.setProperty(
-        "--scroll-lag-y",
-        `${(offset * depth).toFixed(2)}px`
-      );
-    });
-
-    if (
-      Math.abs(velocity) > 0.05 ||
-      Math.abs(displacement) > 0.05
-    ) {
-      frame = requestAnimationFrame(animate);
-    } else {
-      reset();
-    }
-  }
-
-  function onScroll() {
-    const currentScroll = window.scrollY;
-    const delta = currentScroll - previousScroll;
-    previousScroll = currentScroll;
-
-    if (reducedMotion.matches) return;
-
-    velocity = Math.max(
-      -28,
-      Math.min(28, velocity + delta * strength)
-    );
-
-    if (!frame) {
-      frame = requestAnimationFrame(animate);
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, {
-    passive: true
-  });
-
-  window.addEventListener("hashchange", reset);
-  reducedMotion.addEventListener?.("change", reset);
-}
-
-// Initialise only once
-initTextScrollLag();
-
-
-  function animateLag() {
-    animationFrame = 0;
-
-    if (motionQuery.matches) {
-      smoothY = window.scrollY;
-      resetLag();
-      return;
-    }
-
-    const actualY = window.scrollY;
-
-    const difference = actualY - smoothY;
-
-    // Gradually follow the real scroll position.
-    smoothY += difference * followSpeed;
-
-    // Translate scroll difference into text lag.
-    const offset = Math.max(
-      -maxLag,
-      Math.min(maxLag, difference * lagStrength)
-    );
-
-    elements.forEach((element, index) => {
-
-      const page = element.closest(
-        "[data-screen]"
-      );
-
-      const panel = element.closest(
-        ".section-fold-target"
-      );
-
-      // Ignore hidden pages and collapsed panels.
-      if (
-        !page ||
-        page.hidden ||
-        (panel && panel.hidden)
-      ) {
-        element.style.removeProperty(
-          "--scroll-lag-y"
-        );
-        return;
-      }
-
-      // Slightly different lag for each text group.
-      const depth = 0.75 + (index % 3) * 0.12;
-
-      const y = offset * depth;
-
-      element.style.setProperty(
-        "--scroll-lag-y",
-        `${y.toFixed(2)}px`
-      );
-
-    });
-
-    // Continue until the text catches up.
-    if (Math.abs(difference) > 0.15) {
-      animationFrame = requestAnimationFrame(
-        animateLag
-      );
-    } else {
-      smoothY = window.scrollY;
-      resetLag();
-    }
-  }
-
-  function requestLagAnimation() {
-    if (animationFrame) return;
-
-    animationFrame = requestAnimationFrame(
-      animateLag
-    );
-  }
-
-  // Native scrolling is preserved.
-  window.addEventListener(
-    "scroll",
-    requestLagAnimation,
-    { passive: true }
-  );
-
-  // Reset when switching pages.
-  window.addEventListener("hashchange", () => {
-    smoothY = window.scrollY;
-    resetLag();
-  });
-
-  // Reset if reduced motion is enabled.
-  motionQuery.addEventListener?.("change", () => {
-    if (motionQuery.matches) {
-      smoothY = window.scrollY;
-      resetLag();
-    }
-  });
-/* ==========================================
-   UNIFIED TEXT SCROLL LAG — FULL SITE
-   ========================================== */
-
-function initUnifiedTextLag() {
-  const motionQuery = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const selector = [
-    // fold titles
-    '.section-fold-title',
-
-    // HOME
-    '[data-screen="home"] .hero h1',
-    '[data-screen="home"] .hero-description',
-    '[data-screen="home"] .section-heading h2',
-    '[data-screen="home"] .section-heading p',
-    '[data-screen="home"] .track-caption h3',
-    '[data-screen="home"] .track-caption .track-role',
-    '[data-screen="home"] .track-caption .track-description',
-    '[data-screen="home"] .track-caption .track-arrow',
-    '[data-screen="home"] .awards-section h2',
-    '[data-screen="home"] .awards-section p',
-    '[data-screen="home"] .awards-section .inline-link',
-
-    // RULES
-    '[data-screen="rules"] .subpage-title h1',
-    '[data-screen="rules"] .subpage-title p',
-    '[data-screen="rules"] .selected-track',
-    '[data-screen="rules"] .selected-track-role',
-    '[data-screen="rules"] .selected-track-description',
-    '[data-screen="rules"] .rule-grid dt',
-    '[data-screen="rules"] .rule-grid dd',
-    '[data-screen="rules"] #faq summary',
-    '[data-screen="rules"] #faq details p',
-    '[data-screen="rules"] #past .past-section h2',
-    '[data-screen="rules"] #past .past-section p',
-    '[data-screen="rules"] #past .past-section .cta',
-
-    // ABOUT
-    '[data-screen="about"] .subpage-title h1',
-    '[data-screen="about"] .subpage-title p',
-    '[data-screen="about"] .story-section > h2',
-    '[data-screen="about"] .story-timeline h3',
-    '[data-screen="about"] .story-timeline p',
-    '[data-screen="about"] .team-directory-header h2',
-    '[data-screen="about"] .team-directory-header p',
-    '[data-screen="about"] .team-group-title',
-    '[data-screen="about"] .person-card h4',
-    '[data-screen="about"] .person-bio'
-  ].join(',');
-
-  let targets = [];
-  let lastScroll = window.scrollY;
-  let targetOffset = 0;
-  let currentOffset = 0;
-  let frame = 0;
-
-  // 统一参数：全站所有文字同一套速度
-  const strength = 0.22;
-  const follow = 0.16;
-  const damping = 0.80;
-  const maxOffset = 14;
-
-  function collectTargets() {
-    targets = [...document.querySelectorAll(selector)].filter((element) => {
-      const page = element.closest('[data-screen]');
-      return !!page;
-    });
-
-    targets.forEach((element) => {
-      element.classList.add('st-unified-lag');
-    });
-  }
-
-  function isVisibleTarget(element) {
-    const page = element.closest('[data-screen]');
-    const panel = element.closest('.section-fold-target');
-
-    if (!page || page.hidden) return false;
-    if (panel && panel.hidden) return false;
-
-    return true;
-  }
-
-  function applyOffset(value) {
-    targets.forEach((element) => {
-      if (!isVisibleTarget(element)) {
-        element.style.removeProperty('--st-unified-lag-y');
-        return;
-      }
-
-      element.style.setProperty(
-        '--st-unified-lag-y',
-        `${value.toFixed(2)}px`
-      );
-    });
-  }
-
-  function reset() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    targetOffset = 0;
-    currentOffset = 0;
-    lastScroll = window.scrollY;
-    applyOffset(0);
-  }
-
-  function tick() {
-    frame = 0;
-
-    targetOffset *= damping;
-    currentOffset += (targetOffset - currentOffset) * follow;
-
-    applyOffset(currentOffset);
-
-    if (
-      Math.abs(targetOffset) > 0.05 ||
-      Math.abs(currentOffset) > 0.05
-    ) {
-      frame = requestAnimationFrame(tick);
-    } else {
-      reset();
-    }
-  }
-
-  function onScroll() {
-    if (motionQuery.matches) return;
-
-    const now = window.scrollY;
-    const delta = now - lastScroll;
-    lastScroll = now;
-
-    targetOffset = Math.max(
-      -maxOffset,
-      Math.min(maxOffset, targetOffset + delta * strength)
-    );
-
-    if (!frame) {
-      frame = requestAnimationFrame(tick);
-    }
-  }
-
-  function refreshTargets() {
-    collectTargets();
-    applyOffset(0);
-  }
-
-  // 初次收集
-  collectTargets();
-  applyOffset(0);
-
-  // 滚动监听
-  window.addEventListener('scroll', onScroll, {
-    passive: true
-  });
-
-  // 路由切换后重新抓取
-  window.addEventListener('hashchange', () => {
-    refreshTargets();
-    reset();
-  });
-
-  // 语言切换 / 动态插入折叠标题后重新抓取
-  const observer = new MutationObserver(() => {
-    refreshTargets();
-  });
-
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
-
-  motionQuery.addEventListener?.('change', () => {
-    if (motionQuery.matches) {
-      reset();
-    } else {
-      refreshTargets();
-    }
-  });
-}
-
-initUnifiedTextLag();
-
-// Initialise once.
+mobileSections.addEventListener('change', syncSectionFolds);
+syncSectionFolds();

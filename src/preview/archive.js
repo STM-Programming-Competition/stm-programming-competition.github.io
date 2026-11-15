@@ -75,7 +75,20 @@ async function load(){
  }finally{if(token===request)body.removeAttribute('aria-busy');}
 }
 function change(values){const url=new URL(location.href);for(const [key,value]of Object.entries(values))url.searchParams.set(key,value);if(values.track){url.searchParams.delete('problem');url.hash='';}history.pushState(null,'',url);urlState();load();}
-urlState();load();$('.problem-toc').open=!matchMedia('(max-width:760px)').matches;
+urlState();load();
+const phoneContents = matchMedia('(max-width:680px)');
+const contents = $('.problem-toc');
+const contentsSummary = contents.querySelector('summary');
+let phoneContentsOpen = false;
+function syncContentsLayout(){
+ contents.open = !phoneContents.matches || phoneContentsOpen;
+ if(phoneContents.matches)contentsSummary.removeAttribute('tabindex');
+ else contentsSummary.setAttribute('tabindex','-1');
+}
+contents.addEventListener('toggle',()=>{if(phoneContents.matches)phoneContentsOpen=contents.open;});
+contentsSummary.addEventListener('click',event=>{if(!phoneContents.matches)event.preventDefault();});
+phoneContents.addEventListener('change',syncContentsLayout);
+syncContentsLayout();
 document.addEventListener('click',async event=>{
  const lang=event.target.closest('[data-language]');if(lang){change({lang:lang.dataset.language});return;}
  const tab=event.target.closest('[data-archive-track]');if(tab){change({track:tab.dataset.archiveTrack});return;}
