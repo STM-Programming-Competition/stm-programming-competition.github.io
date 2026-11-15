@@ -34,6 +34,7 @@
 @keyframes hero-caret{50%{opacity:0}}
 @container(max-width:320px){#app .signal-hero .hero-actions :is(.cta,.secondary-action){font-size:17px;padding-inline:8px}}
 @media(max-width:760px){#app .prospectus .signal-hero{grid-template-columns:1fr;grid-template-areas:"title" "intro" "info" "art" "actions";grid-template-rows:auto;padding:30px 20px 18px;row-gap:18px}#app .signal-hero .signal-art{max-width:480px;justify-self:center}#app .signal-hero .hero-actions{max-width:420px;justify-self:center}#app .prospectus .signal-hero h1{font-size:clamp(34px,8cqw,48px)}#app .competition-board dl>div{padding:12px 0}}
+@media(max-width:760px){#app .signal-hero .hero-actions :is(.cta,.secondary-action){white-space:nowrap;font-size:clamp(14px,4vw,16px);padding:12px 8px}}
 @media(max-width:400px){#app .competition-board dl>div{grid-template-columns:1fr;gap:7px}#app .signal-hero .hero-actions{grid-template-columns:1fr}#app .signal-hero .hero-actions :is(.cta,.secondary-action){min-height:60px}}
 #app .hero-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media(prefers-reduced-motion:reduce){#app .signal-hero *{animation:none!important}}

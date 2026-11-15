@@ -795,7 +795,10 @@ button,a { touch-action:manipulation; }
 #app .contact-person a { display:flex; align-items:center; min-height:44px; padding-block:8px; color:var(--accent); font-size:14px; line-height:1.6; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
 #app .contact-person a:hover { color:var(--ink); }
 @media (max-width:680px) {
-  #app .contact-grid { grid-template-columns:1fr; gap:16px; margin-top:18px; }
+  #app .contact-grid { grid-template-columns:1fr; gap:10px; margin-top:16px; }
+  #app .contact-person { padding:14px 15px; border:1px solid var(--line); border-radius:12px; background:#f7f9fc; }
+  #app .contact-person h3 { font-size:16px; }
+  #app .contact-person a { min-height:44px; padding:4px 0 0; text-decoration:none; }
   #app .website .contact-section.section-fold-target { padding:20px 18px 24px; }
   #app .contact-section .contact-intro { margin-top:0; }
 }
@@ -804,3 +807,19 @@ button,a { touch-action:manipulation; }
 #app .partner-codegrade { width:110px; height:30px; flex-shrink:0; object-fit:contain; }
 #app .top-partners { flex-wrap:wrap; }
 @media(max-width:680px){#app .partner-codegrade{width:94px;height:26px}}
+
+/* Keep all four partner marks on one line on phones. */
+@media(max-width:680px){
+  #app .prospectus .top-partners { justify-content:space-between; flex-wrap:nowrap; gap:clamp(8px,2.5vw,12px); padding-inline:10px; }
+  #app .top-partners .uestc-mark { width:clamp(68px,22vw,90px); height:24px; }
+  #app .top-partners .glasgow-mark { flex:0 0 clamp(58px,19vw,74px); width:clamp(58px,19vw,74px); height:23px; }
+  #app .top-partners .partner-st { flex:0 0 auto; width:clamp(21px,6vw,28px); height:20px; }
+  #app .top-partners .partner-codegrade { flex:0 0 clamp(52px,16vw,66px); width:clamp(52px,16vw,66px); height:21px; }
+}
+@media(max-width:350px){
+  #app .prospectus .top-partners { gap:6px; padding-inline:8px; }
+  #app .top-partners .uestc-mark { width:clamp(64px,21vw,74px); }
+  #app .top-partners .glasgow-mark { flex-basis:clamp(54px,18vw,64px); width:clamp(54px,18vw,64px); }
+  #app .top-partners .partner-st { width:19px; }
+  #app .top-partners .partner-codegrade { flex-basis:clamp(48px,15vw,56px); width:clamp(48px,15vw,56px); }
+}
