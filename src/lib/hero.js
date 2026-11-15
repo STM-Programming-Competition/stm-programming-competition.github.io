@@ -26,7 +26,14 @@ export function initHero(hero) {
       const text = row.dataset.code, count = Math.min(text.length, remaining);
       remaining = Math.max(0, remaining - text.length - 3);
       row.textContent = text.slice(0, count);
-      if (!cursor && count < text.length) { const caret = document.createElement('span'); caret.className = 'caret'; row.append(caret); cursor = true; }
+      if (!cursor && count < text.length) {
+        const caret = document.createElement('span');
+        caret.className = 'caret';
+        caret.setAttribute('aria-hidden', 'true');
+        caret.style.setProperty('--caret-column', count);
+        row.append(caret);
+        cursor = true;
+      }
     });
   }
   function frame(now) {
