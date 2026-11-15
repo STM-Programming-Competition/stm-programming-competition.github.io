@@ -43,7 +43,6 @@ function chrome(){
  document.querySelectorAll('[data-language]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.language===locale)));
  document.querySelectorAll('[data-archive-track]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.archiveTrack===track)));
  $('.archive-track-picker').dataset.track=track==='vip'?'b':'a';
- $('.footer-path').textContent=`/past-problems?lang=${locale}&track=${track}`;
  document.querySelectorAll('[data-copy-markdown]').forEach(el=>el.textContent=locale==='zh'?'复制':'Copy');
 }
 function position(){

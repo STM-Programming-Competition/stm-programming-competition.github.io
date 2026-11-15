@@ -10,7 +10,7 @@ export function initHero(hero) {
     hero.classList.toggle('motion-paused', paused || document.hidden || hero.closest('[hidden]') !== null);
     pause.setAttribute('aria-pressed', String(paused));
     const language = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
-    pause.querySelector('[data-hero-pause-label]').textContent = translations[language][paused ? 'resumeHero' : 'pauseHero'];
+    pause.setAttribute('aria-label', translations[language][paused ? 'resumeHero' : 'pauseHero']);
   }
   syncPause();
   window.addEventListener('hashchange', syncPause);

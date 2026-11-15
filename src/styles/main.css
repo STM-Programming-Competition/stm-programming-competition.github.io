@@ -137,8 +137,6 @@ button,a { touch-action:manipulation; }
 #app .footer-links { display:flex; gap:20px; font-size:15px; }
 #app .partners-label { font-size:14px; color:var(--subtle); margin:12px 0 8px!important; }
 #app .footer-partners { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
-#app .footer-bottom { margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; font-size:14px; color:var(--subtle); }
-#app .footer-path { font-family:ui-monospace,monospace; }
 #app .prospectus { --surface:#f7f9fc; --ink:#122d53; --subtle:#52647b; --line:#d1dbe7; --accent:#164ab4; --accent-ink:#fff; --headline:56px; --radius:4px; color-scheme:light; }
 #app .prospectus .activity-mark { border-radius:2px; }
 #app .prospectus .top-partners { background:#112b51; border-top:0; padding:12px 20px; border-radius:3px; }
@@ -243,7 +241,6 @@ button,a { touch-action:manipulation; }
 #app .track-link { gap:16px; }
 #app .rule-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 #app .event-facts dd { font-size:16px; font-weight:var(--weight-medium); }
-#app .footer-bottom { font-size:13px; }
 #app .brand-sub { font-size:12px; }
 #app .prospectus .hero-actions { align-self:start; }
 @media(min-width:681px) and (max-width:850px) {
