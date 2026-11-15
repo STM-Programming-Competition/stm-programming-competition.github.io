@@ -181,7 +181,7 @@ An $N \times N$ integer matrix block always follows, regardless of the `Type` va
 
 Matrix Blocks
 
-The following $M$ blocks each represent a transition matrix for a soundscape. Each block contains $N$ rows with $N$ floating-point values between $0$ and $1$ per row. The entry in row $i$, column $j$ represents $P^{(a_t)}_{i,j}$$. Each row sums to $1$.
+The following $M$ blocks each represent a transition matrix for a sound effect. Each block contains $N$ rows, with $N$ floating-point numbers (0.0 to 1.0) per row. The number in the $i$-th row and $j$-th column represents $P(\mathrm{State}_i \to \mathrm{State}_j)$. The sum of each row is guaranteed to be 1.0.
 
 ### 4.2 Output Format
 

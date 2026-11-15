@@ -254,6 +254,7 @@ button,a { touch-action:manipulation; }
 @media(max-width:680px) {
   #app .tracks-layout,#app .rule-grid { grid-template-columns:1fr; }
   #app .tracks-layout { gap:10px; }
+  #app .brand-sub { display:block; font-size:10px; line-height:1.2; margin-top:2px; }
   #app .prospectus .track-link { padding:12px 0; }
   #app .site-header { padding-top:12px; padding-bottom:12px; }
   #app .prospectus .hero { padding-top:20px; }
@@ -783,3 +784,23 @@ button,a { touch-action:manipulation; }
   #app .section-fold-target > div > h2 { display: none; }
   #app .website .section-fold-toggle:focus-visible { outline-offset: 3px; }
 }
+
+/* Home-page support contacts: direct email links, open desktop layout. */
+#app .contact-section { margin:0; padding:32px 28px 40px; border-top:1px solid var(--line); }
+#app .contact-section h2 { font-size:26px; line-height:1.3; }
+#app .contact-intro { margin-top:10px; color:var(--subtle); }
+#app .contact-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:26px; }
+#app .contact-person { min-width:0; font-style:normal; padding-top:16px; border-top:2px solid #c4d4e9; }
+#app .contact-person h3 { font-size:18px; line-height:1.4; }
+#app .contact-person a { display:flex; align-items:center; min-height:44px; padding-block:8px; color:var(--accent); font-size:14px; line-height:1.6; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
+#app .contact-person a:hover { color:var(--ink); }
+@media (max-width:680px) {
+  #app .contact-grid { grid-template-columns:1fr; gap:16px; margin-top:18px; }
+  #app .website .contact-section.section-fold-target { padding:20px 18px 24px; }
+  #app .contact-section .contact-intro { margin-top:0; }
+}
+
+/* Supplied light CodeGrade wordmark, preserved on the partner blue strip. */
+#app .partner-codegrade { width:110px; height:30px; flex-shrink:0; object-fit:contain; }
+#app .top-partners { flex-wrap:wrap; }
+@media(max-width:680px){#app .partner-codegrade{width:94px;height:26px}}

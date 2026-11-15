@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
   <meta name="description" content="STMicroelectronics Programming Competition: explore the event, tracks, rules, past problems, and organising team.">
-  <title>STMicroelectronics Programming Competition | Home</title>
+  <title>ST Programming Competition | Home</title>
   <link rel="icon" type="image/svg+xml" href="./src/assets/preview-dark.svg">
   <link rel="preload" href="./src/assets/fonts/Ubuntu/Ubuntu-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./src/assets/fonts/Ubuntu/Ubuntu-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Normal.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Demibold.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./src/styles/main.css?v=20261115-layout2">
+  <link rel="stylesheet" href="./src/styles/main.css?v=20261115-mobile-brand1">
   <link rel="stylesheet" href="./src/styles/track-cards.css">
   <link rel="stylesheet" href="./src/styles/hero.css?v=20261115">
   <script type="module" src="./src/main.js"></script>
@@ -26,7 +26,7 @@
       <div class="language" role="group" aria-label="Language" data-locale="en"><span class="language-thumb" aria-hidden="true"></span><button type="button" data-language="zh" aria-pressed="false" class="cursor-interaction" lang="en">中文</button><button type="button" data-language="en" aria-pressed="true" class="cursor-interaction" lang="en">EN</button></div>
       <button class="register-button cursor-interaction" type="button" data-register data-copy="register">Register ↗</button>
     </header>
-    <div class="top-partners" aria-label="Organising and supporting partners"><img data-asset="uestc" alt="电子科技大学 UESTC" class="uestc-mark" src="./src/assets/logos/uestc-white.png" width="2375" height="616" decoding="async"><span class="glasgow-mark"><img data-asset="glasgow" alt="University of Glasgow" src="./src/assets/logos/glasgow-white.png" width="984" height="533" decoding="async"></span><img data-asset="st" alt="ST" class="partner-st" src="./src/assets/logos/st-white.png" width="1516" height="807" decoding="async"></div>
+    <div class="top-partners" aria-label="Organising and supporting partners"><img data-asset="uestc" alt="电子科技大学 UESTC" class="uestc-mark" src="./src/assets/logos/uestc-white.png" width="2375" height="616" decoding="async"><span class="glasgow-mark"><img data-asset="glasgow" alt="University of Glasgow" src="./src/assets/logos/glasgow-white.png" width="984" height="533" decoding="async"></span><img data-asset="st" alt="ST" class="partner-st" src="./src/assets/logos/st-white.png" width="1516" height="807" decoding="async"><img class="partner-codegrade" src="./src/assets/logos/codegrade-light.png" alt="CodeGrade" width="1644" height="325" decoding="async"></div>
 
     <main id="main-content" class="page-content" tabindex="-1">
       <article data-screen="home">
@@ -62,7 +62,7 @@
  <g fill="#537aaf"><circle cx="76" cy="315" r="5"/><circle cx="148" cy="315" r="5"/><circle cx="332" cy="315" r="5"/><circle cx="404" cy="315" r="5"/></g>
 </svg></figure>
           <div class="hero-actions"><button type="button" class="cta" data-register data-copy="register">Register ↗</button><a href="#/en/rules" data-page="rules" class="secondary-action" data-copy="explore">Explore the rules →</a></div>
-          <button type="button" class="hero-motion" data-hero-pause aria-pressed="false" data-copy="pauseHero">Pause animation</button>
+          <button type="button" class="hero-motion" data-hero-pause aria-pressed="false" ><span class="hero-motion-icon" aria-hidden="true"></span><span data-hero-pause-label>Pause animation</span></button>
         </section>
         <section class="tracks-section"><div class="section-heading"><h2 data-copy="tracksTitle">Find your challenge.</h2><p data-copy="tracksDescription">Follow your curiosity. Choose your track.</p></div><div class="tracks-layout">
           <a class="track-link reactor-card ip-card cursor-interaction" href="#/en/rules" data-page="rules" data-track="a">
@@ -75,11 +75,20 @@
           </a>
         </div></section>
         <section class="awards-section"><h2 data-copy="awards">Every breakthrough counts.</h2><p data-copy="awardsDescription">Winners will receive premium STM32 development boards provided by STMicroelectronics. Specific prize details will be announced later.</p><a class="inline-link cursor-interaction" href="#/en/rules" data-page="rules" data-copy="moreRules">View all rules →</a></section>
+        <section id="contact" class="contact-section" aria-labelledby="contact-title">
+          <h2 id="contact-title" data-copy="contactTitle">Questions? Get in touch.</h2>
+          <p class="contact-intro" data-copy="contactIntro">For questions about the competition, contact Steven, Josh or Ray by email.</p>
+          <div class="contact-grid">
+            <div class="contact-person"><h3>Steven</h3><a href="mailto:Shuangyang.Xie@glasgow.ac.uk">Shuangyang.Xie@glasgow.ac.uk</a></div>
+            <div class="contact-person"><h3>Josh</h3><a href="mailto:Xiaoyu.Liu.2@glasgow.ac.uk">Xiaoyu.Liu.2@glasgow.ac.uk</a></div>
+            <div class="contact-person"><h3>Ray</h3><a href="mailto:Cheng.Lei@glasgow.ac.uk">Cheng.Lei@glasgow.ac.uk</a></div>
+          </div>
+        </section>
       </article>
 
       <article data-screen="rules" hidden>
         <div class="subpage-title"><h1 data-copy="rulesTitle">Know the rules.<br>Take the challenge.</h1><p data-copy="rulesSubtitle">Everything to know before you take part.</p></div>
-        <nav class="rules-navigation" aria-label="On this page"><a href="#/en/rules?section=competition" data-section="competition" data-copy="rules">Rules</a><a href="#/en/rules?section=faq" data-section="faq">FAQ</a><a href="#/en/rules?section=past" data-section="past" data-copy="pastTitle">Last year’s problems</a></nav><section id="competition" class="rules-section"><div class="track-picker" role="group" aria-label="Choose a track" data-track="a"><span class="track-picker-thumb" aria-hidden="true"></span><button type="button" data-select-track="a" aria-pressed="true" class="cursor-interaction" data-copy="trackA">The IP Track</button><button type="button" data-select-track="b" aria-pressed="false" class="cursor-interaction" data-copy="trackB">The VIP Track</button></div><h2 class="selected-track">The IP Track</h2><p class="selected-track-role">Beginner Track</p><p class="selected-track-description">A steady start for new programmers.</p><dl class="rule-grid">
+        <nav class="rules-navigation" aria-label="On this page"><a href="#/en/rules?section=competition" data-section="competition" data-copy="rules">Rules</a><a href="#/en/rules?section=faq" data-section="faq" data-copy="faqTitle">FAQ</a><a href="#/en/rules?section=past" data-section="past" data-copy="pastTitle">Last year’s problems</a></nav><section id="competition" class="rules-section"><div class="track-picker" role="group" aria-label="Choose a track" data-track="a"><span class="track-picker-thumb" aria-hidden="true"></span><button type="button" data-select-track="a" aria-pressed="true" class="cursor-interaction" data-copy="trackA">The IP Track</button><button type="button" data-select-track="b" aria-pressed="false" class="cursor-interaction" data-copy="trackB">The VIP Track</button></div><h2 class="selected-track">The IP Track</h2><p class="selected-track-role">Beginner Track</p><p class="selected-track-description">A steady start for new programmers.</p><dl class="rule-grid">
   <div><dt data-copy="eligibility">Eligibility</dt><dd data-track-rule="eligibilityValue">Only students at Glasgow College who are currently taking the IP course are eligible.</dd></div>
   <div><dt data-copy="team">Teams</dt><dd data-copy="teamValue">Individual entry only. Each participant may register for one track only.</dd></div>
   <div><dt data-copy="format">Format</dt><dd data-track-rule="formatValue">Three hours in designated computer labs. Use provided computers; phones and personal computers are prohibited, and AI tools are restricted.</dd></div>
@@ -92,28 +101,33 @@
   <h2 data-copy="faqTitle">FAQ</h2>
 
   <details>
-    <summary data-copy="faq1">Can I join without programming experience?</summary>
-    <p data-copy="faq1Answer">The IP Track is only open to students at Glasgow College who are currently taking the IP course. The VIP Track is open to any interested student. Choose one track only.</p>
+    <summary data-copy="faq1">Can I join if I have no competition experience?</summary>
+    <p data-copy="faq1Answer">Absolutely. If this is your first competition, we recommend the IP Track — its problems are based on course content and beginner-friendly. The VIP Track is open to all students regardless of experience. Please note that each participant may only enter one track.</p>
   </details>
 
   <details>
     <summary data-copy="faq2">Do I need to bring a laptop?</summary>
-    <p data-copy="faq2Answer">The IP Track uses provided lab computers; phones and personal computers are prohibited. The VIP Track permits AI tools, with equipment arrangements to be confirmed before the event. International participants join online.</p>
+    <p data-copy="faq2Answer">Yes and No. For the IP Track, you must use computers in the designated labs, and personal computers and phones are not allowed inside. For those in the VIP Track (participating in person and online), you will need your own computer to complete the coding challenge.</p>
   </details>
 
   <details>
     <summary data-copy="faq3">What knowledge should I learn before the competition?</summary>
-    <p data-copy="faq3Answer">The IP Track uses C only and applies IP course knowledge at a level slightly above the labs. The VIP Track allows C, C++ or Python and focuses on program design, architecture and open-ended problem solving.</p>
+    <p data-copy="faq3Answer">The IP Track uses C and covers IP course content, with problems slightly harder than the labs. The VIP Track allows C, C++, or Python, and focuses on programming thinking, architecture, and solving open-ended problems.</p>
   </details>
 
   <details>
     <summary data-copy="faq4">Can I use AI agents or tools?</summary>
-    <p data-copy="faq4Answer">The IP Track restricts AI agents and tools and uses the designated lab environment. The VIP Track permits AI agents and tools.</p>
+    <p data-copy="faq4Answer">AI and Agent tools are not allowed in the IP Track. They are permitted in the VIP Track; detailed guidelines will follow the official competition rules.</p>
   </details>
 
 <details>
   <summary data-copy="faq5">Can I submit my code multiple times on CodeGrade? How is the final score determined?</summary>
-  <p data-copy="faq5Answer">You may submit repeatedly through CodeGrade during the competition and view your scores. The IP Track awards full marks when all requirements are met; the VIP Track uses open-ended scoring. Final-score selection and submission details will be published with the official rules.</p>
+  <p data-copy="faq5Answer">Yes — you may submit as many times as you like during the competition and see your score in real time on CodeGrade. IP Track problems award full marks when all requirements are met; the VIP Track uses open-ended scoring with no upper limit. Final scoring and submission details will be published with the official competition rules.</p>
+</details>
+
+<details>
+  <summary data-copy="faq6">When will the results be announced?</summary>
+  <p data-copy="faq6Answer">After the competition, we will tally all scores, finalize the rankings, and determine the winners. Winners will be notified by email — please keep an eye on your inbox.</p>
 </details>
 
 </section>
@@ -194,7 +208,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">SX</div>
           <div class="person-info">
-            <h3>Shuangyang Xie (Steven)</h3>
+            <h3 data-copy="stevenName">Shuangyang Xie (Steven)</h3>
             <p class="person-role" data-copy="teamLeadRole">Organising Team Lead</p>
           </div>
         </div>
@@ -205,7 +219,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">ZW</div>
           <div class="person-info">
-            <h3>Zeping Wang</h3>
+            <h3 data-copy="zepingName">Zeping Wang</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -216,7 +230,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">ZW</div>
           <div class="person-info">
-            <h3>Ziyang Wang (Bryce)</h3>
+            <h3 data-copy="ziyangName">Ziyang Wang (Bryce)</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -227,7 +241,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">SL</div>
           <div class="person-info">
-            <h3>Sihang Li</h3>
+            <h3 data-copy="sihangName">Sihang Li</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -238,7 +252,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">XL</div>
           <div class="person-info">
-            <h3>Xiaoyu Liu (Josh)</h3>
+            <h3 data-copy="xiaoyuName">Xiaoyu Liu (Josh)</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -249,7 +263,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">CL</div>
           <div class="person-info">
-            <h3>Cheng Lei (Ray)</h3>
+            <h3 data-copy="chengName">Cheng Lei (Ray)</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -260,7 +274,7 @@
           <!-- Replace the initials with an img (width/height 72, alt="") when a portrait is supplied. -->
           <div class="person-avatar" aria-hidden="true">SZ</div>
           <div class="person-info">
-            <h3>Shangyou Zhou (Robby)</h3>
+            <h3 data-copy="shangyouName">Shangyou Zhou (Robby)</h3>
             <p class="person-role" data-copy="organisingTeamTitle">Organising Team</p>
           </div>
         </div>
@@ -273,7 +287,7 @@
       </article>
     </main>
 
-    <footer class="site-footer"><div class="footer-heading"><span class="footer-event">STMicroelectronics<span lang="en">Programming Competition</span></span><div class="footer-links"><a href="#/en/rules" data-page="rules" class="cursor-interaction" data-copy="rules">Rules</a><a href="#/en/about" data-page="about" class="cursor-interaction" data-copy="about">About</a></div></div><p class="partners-label" data-copy="partners">Organising & supporting partners</p><div class="footer-partners"><img data-asset="uestc" alt="电子科技大学 UESTC" class="uestc-mark" src="./src/assets/logos/uestc-white.png" width="2375" height="616" decoding="async"><span class="glasgow-mark"><img data-asset="glasgow" alt="University of Glasgow" src="./src/assets/logos/glasgow-white.png" width="984" height="533" decoding="async"></span><img data-asset="st" alt="ST" class="partner-st" src="./src/assets/logos/st-white.png" width="1516" height="807" decoding="async"></div><div class="footer-bottom"><span data-copy="contact">Contact details to be announced</span><span class="footer-path">/en/</span></div></footer>
+    <footer class="site-footer"><div class="footer-heading"><span class="footer-event">STMicroelectronics<span lang="en">Programming Competition</span></span><div class="footer-links"><a href="#/en/rules" data-page="rules" class="cursor-interaction" data-copy="rules">Rules</a><a href="#/en/about" data-page="about" class="cursor-interaction" data-copy="about">About</a></div></div><p class="partners-label" data-copy="partners">Organising & supporting partners</p><div class="footer-partners"><img data-asset="uestc" alt="电子科技大学 UESTC" class="uestc-mark" src="./src/assets/logos/uestc-white.png" width="2375" height="616" decoding="async"><span class="glasgow-mark"><img data-asset="glasgow" alt="University of Glasgow" src="./src/assets/logos/glasgow-white.png" width="984" height="533" decoding="async"></span><img data-asset="st" alt="ST" class="partner-st" src="./src/assets/logos/st-white.png" width="1516" height="807" decoding="async"><img class="partner-codegrade" src="./src/assets/logos/codegrade-light.png" alt="CodeGrade" width="1644" height="325" decoding="async"></div><div class="footer-bottom"><span data-copy="contact">Contact emails are listed on the home page</span><span class="footer-path">/en/</span></div></footer>
     <dialog id="entry-dialog" class="entry-dialog" aria-labelledby="entry-dialog-title"><div class="notice-content"><h2 id="entry-dialog-title" class="notice-title"></h2><p class="notice-text"></p><button type="button" class="cta cursor-interaction" data-close data-copy="close">Got it</button></div></dialog>
     <div class="screen-reader-status" role="status" aria-live="polite"></div>
   </div></div>

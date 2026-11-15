@@ -102,7 +102,7 @@ function render() {
   $$('.uestc-mark').forEach((image) => { image.alt = route.language === 'en' ? 'University of Electronic Science and Technology of China' : '电子科技大学'; });
   $('.footer-path').textContent = formatRoute(route).slice(1);
   const pageTitle = text[`pageTitle${route.page[0].toUpperCase()}${route.page.slice(1)}`];
-  document.title = `${text.eventName} | ${pageTitle}`;
+  document.title = `${text.tabEventName} | ${pageTitle}`;
   document.querySelector('meta[name="description"]').content = text.metaDescription;
   $('.screen-reader-status').textContent = text.openedPage + pageTitle;
   if (['upcoming', 'closed'].includes(siteConfig.registrationStatus)) {
@@ -277,6 +277,12 @@ const sectionDefinitions = [
     selector: "section.team-section",
     zh: "学术支持与组织团队",
     en: "Academic Support & Organising Team"
+  },
+  {
+    page: "home",
+    selector: "section.contact-section",
+    zh: "联系我们",
+    en: "Contact us"
   }
 ];
 

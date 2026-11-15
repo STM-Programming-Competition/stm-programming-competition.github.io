@@ -10,10 +10,30 @@ const toc = $('.problem-toc nav');
 const files = {ip:'2025-ip-track.md',vip:'2025-vip-track.md'};
 const legacy = {prime:'md-level-1-the-gate-of-prime-sigils',scroll:'md-level-2-the-scroll-of-unveiling',tribute:'md-level-3-the-guardians-tribute',hypnos:'md-objective'};
 let locale='en', track='ip', loaded='', request=0, controller, observer, timer;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let contentAnimations = [];
+function cancelContentAnimation(){
+ contentAnimations.forEach(animation=>animation.cancel());
+ contentAnimations=[];
+}
+async function animateContent(entering){
+ cancelContentAnimation();
+ if(reducedMotion.matches || !body.animate)return;
+ const frames=entering
+  ? [{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}]
+  : [{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-4px)'}];
+ contentAnimations=[body,toc].map(element=>element.animate(frames,{
+  duration:entering?220:130,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'
+ }));
+ await Promise.all(contentAnimations.map(animation=>animation.finished.catch(()=>{})));
+}
+reducedMotion.addEventListener('change',()=>{
+ if(reducedMotion.matches)contentAnimations.forEach(animation=>animation.finish());
+});
 function urlState(){const q=new URLSearchParams(location.search);locale=q.get('lang')==='zh'?'zh':'en';track=q.get('track')==='vip'?'vip':'ip';}
 function chrome(){
  const t=translations[locale];document.documentElement.lang=locale==='zh'?'zh-CN':'en';$('.website').lang=document.documentElement.lang;
- document.title=locale==='zh'?'2025 往届试题 | STM':'2025 Past Problems | STM';
+ document.title=locale==='zh'?'2025 往届试题 | ST':'2025 Past Problems | ST';
  document.querySelectorAll('[data-zh][data-en]').forEach(el=>el.textContent=el.dataset[locale]);
  document.querySelectorAll('[data-copy]').forEach(el=>{if(t[el.dataset.copy])el.textContent=t[el.dataset.copy];});
  document.querySelectorAll('[data-page]').forEach(el=>el.href=`./index.html#/${locale}/${el.dataset.page==='home'?'':el.dataset.page}`);
@@ -32,15 +52,20 @@ function position(){
  if(id)document.getElementById(id)?.scrollIntoView({block:'start'});
 }
 async function load(){
- chrome();if(loaded===track){position();return;}
- loaded='';controller?.abort();controller=new AbortController();const token=++request;
- observer?.disconnect();body.replaceChildren();toc.replaceChildren();status.hidden=false;
+ chrome();controller?.abort();cancelContentAnimation();const token=++request;
+ if(loaded===track){status.hidden=true;body.removeAttribute('aria-busy');position();return;}
+ controller=new AbortController();
+ const switching=Boolean(loaded);
+ status.hidden=switching;
  status.textContent=locale==='zh'?'正在读取 Markdown…':'Loading Markdown…';body.setAttribute('aria-busy','true');
  try{
   const response=await fetch(new URL(`../content/problems/${files[track]}`,import.meta.url),{signal:controller.signal,cache:'no-cache'});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const markdown=await response.text();const rendered=renderMarkdown(markdown);
   if(token!==request)return;
+  if(switching)await animateContent(false);
+  if(token!==request)return;
+  observer?.disconnect();toc.replaceChildren();
   body.innerHTML=rendered.html;loaded=track;
   for(const item of rendered.toc){if(item.level===1)continue;const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title;a.dataset.level=item.level;toc.append(a);}
   body.querySelectorAll('pre').forEach((pre,i)=>{
@@ -68,13 +93,18 @@ async function load(){
    if(top!==toc.scrollTop)toc.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   },{rootMargin:'-5% 0px -65% 0px'});
   body.querySelectorAll('h2,h3').forEach(h=>observer.observe(h));status.hidden=true;position();
+  if(switching){
+   await animateContent(true);
+   if(token===request)cancelContentAnimation();
+  }
  }catch(error){
   if(error.name==='AbortError'||token!==request)return;
+  cancelContentAnimation();status.hidden=false;
   status.textContent=locale==='zh'?'题目加载失败，请重试。':'Unable to load the problem statements. Please retry.';
   const retry=document.createElement('button');retry.type='button';retry.dataset.retry='';retry.textContent=locale==='zh'?'重试':'Retry';status.append(retry);
  }finally{if(token===request)body.removeAttribute('aria-busy');}
 }
-function change(values){const url=new URL(location.href);for(const [key,value]of Object.entries(values))url.searchParams.set(key,value);if(values.track){url.searchParams.delete('problem');url.hash='';}history.pushState(null,'',url);urlState();load();}
+function change(values){const url=new URL(location.href);for(const [key,value]of Object.entries(values))url.searchParams.set(key,value);if(values.track){if(values.track===track)return;url.searchParams.delete('problem');url.hash='';}history.pushState(null,'',url);urlState();load();}
 urlState();load();
 const phoneContents = matchMedia('(max-width:680px)');
 const contents = $('.problem-toc');
@@ -94,7 +124,7 @@ document.addEventListener('click',async event=>{
  const tab=event.target.closest('[data-archive-track]');if(tab){change({track:tab.dataset.archiveTrack});return;}
  if(event.target.closest('[data-retry]')){loaded='';load();return;}
  const copy=event.target.closest('[data-copy-markdown]');if(copy){
-  const text=document.getElementById(`code-${track}-${copy.dataset.copyMarkdown}`).textContent;
+  const text=copy.closest('.code-wrapper').querySelector('pre').textContent;
   const message=$('.copy-status');try{await navigator.clipboard.writeText(text);message.textContent=locale==='zh'?'已复制到剪贴板':'Copied to clipboard';}catch{message.textContent=locale==='zh'?'请选中文字手动复制':'Please select and copy the text manually';}
   clearTimeout(timer);timer=setTimeout(()=>{message.textContent='';},2400);
  }

@@ -1,4 +1,5 @@
 import { initHeroField } from './hero-field.js';
+import { translations } from '../content/locales.js';
 
 export function initHero(hero) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,7 +9,11 @@ export function initHero(hero) {
   function syncPause() {
     hero.classList.toggle('motion-paused', paused || document.hidden || hero.closest('[hidden]') !== null);
     pause.setAttribute('aria-pressed', String(paused));
+    const language = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+    pause.querySelector('[data-hero-pause-label]').textContent = translations[language][paused ? 'resumeHero' : 'pauseHero'];
   }
+  syncPause();
+  window.addEventListener('hashchange', syncPause);
   pause.addEventListener('click', () => { paused = !paused; syncPause(); });
   function type(complete = false) {
     const t = elapsed / 1000 % 9.5;
