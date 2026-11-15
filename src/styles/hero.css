@@ -4,15 +4,10 @@
 #app .signal-hero .hero-description{grid-area:intro;font-size:17px;line-height:1.6;z-index:2;margin:0;color:#455e80}
 #app .signal-hero .signal-art{grid-area:art;height:auto;margin:0;overflow:visible;border-radius:0;z-index:2;align-self:start;justify-self:center;width:100%;max-width:460px}
 #app .signal-art .drawing{display:block;width:100%;height:auto;overflow:visible}
-#app .signal-art .editor{font-family:inherit;color:#173c71;width:100%;height:100%}
-#app .signal-art .editor-top{display:flex;justify-content:space-between;align-items:center;font-size:15px;line-height:20px;margin-bottom:9px}
-#app .signal-art .editor-lights{display:flex;gap:6px}
-#app .signal-art .editor-lights i{width:8px;height:8px;border-radius:50%;background:#ef4c32}
-#app .signal-art .editor-lights i:nth-child(2){background:#e7b126}
-#app .signal-art .editor-lights i:nth-child(3){background:#5797f3}
-#app .signal-art .code{font:22px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;-webkit-text-size-adjust:none;text-size-adjust:none}
-#app .signal-art .code-row{position:relative;display:block;height:1.5em;font:inherit;font-variant-ligatures:none;letter-spacing:0}
-#app .signal-art .caret{position:absolute;display:block;left:calc(var(--caret-column,0) * 1ch);top:.25em;height:1em;width:2px;background:#d94d32;pointer-events:none;animation:hero-caret 1s steps(2,end) infinite}
+#app .signal-art .editor{font-family:inherit;fill:#173c71}
+#app .signal-art .editor-filename{font-size:15px}
+#app .signal-art .code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:22px;font-variant-ligatures:none;letter-spacing:0}
+#app .signal-art .caret{fill:#d94d32;pointer-events:none;animation:hero-caret 1s steps(2,end) infinite}
 #app .signal-art .flow{fill:none;stroke:#e05232;stroke-width:6;stroke-linecap:round;stroke-dasharray:14 260;animation:hero-flow 3s linear infinite}
 #app .signal-art .breath{transform-box:fill-box;transform-origin:center;animation:hero-core 2.8s ease-in-out infinite}
 #app .competition-board{grid-area:info;z-index:2;background:#fff;border:1px solid #bdcfea;border-radius:13px;padding:17px 16px 7px;display:flex;flex-direction:column;min-width:0}

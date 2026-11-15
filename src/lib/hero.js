@@ -5,6 +5,7 @@ export function initHero(hero) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const pause = hero.querySelector('[data-hero-pause]');
   const rows = [...hero.querySelectorAll('[data-code]')];
+  const caret = hero.querySelector('[data-code-caret]');
   let paused = false, elapsed = 0, last = performance.now(), step = -1;
   function syncPause() {
     hero.classList.toggle('motion-paused', paused || document.hidden || hero.closest('[hidden]') !== null);
@@ -21,20 +22,19 @@ export function initHero(hero) {
     if (!complete && step === next) return;
     step = next;
     let remaining = complete ? Infinity : t < 7.8 ? next : Math.max(0, Math.floor((9.5 - t) * 53));
-    let cursor = false;
+    let cursorRow = null;
     rows.forEach(row => {
       const text = row.dataset.code, count = Math.min(text.length, remaining);
       remaining = Math.max(0, remaining - text.length - 3);
       row.textContent = text.slice(0, count);
-      if (!cursor && count < text.length) {
-        const caret = document.createElement('span');
-        caret.className = 'caret';
-        caret.setAttribute('aria-hidden', 'true');
-        caret.style.setProperty('--caret-column', count);
-        row.append(caret);
-        cursor = true;
-      }
+      if (!cursorRow && count < text.length) cursorRow = row;
     });
+    caret.setAttribute('visibility', cursorRow ? 'visible' : 'hidden');
+    if (cursorRow) {
+      // Text and cursor share SVG coordinates, including during mobile scaling.
+      caret.setAttribute('x', Number(cursorRow.getAttribute('x')) + cursorRow.getComputedTextLength());
+      caret.setAttribute('y', Number(cursorRow.getAttribute('y')) - 20);
+    }
   }
   function frame(now) {
     const delta = Math.min(now - last, 100); last = now;
@@ -42,6 +42,7 @@ export function initHero(hero) {
     requestAnimationFrame(frame);
   }
   type(motion.matches); requestAnimationFrame(frame);
+  document.fonts.ready.then(() => { step = -1; type(motion.matches); });
   motion.addEventListener('change', () => { step = -1; type(motion.matches); });
   document.addEventListener('visibilitychange', syncPause);
   new MutationObserver(syncPause).observe(hero.closest('article'), { attributes: true, attributeFilter: ['hidden'] });

@@ -13,7 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Demibold.min.css" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/main.css?v=20261116-rules-type4">
   <link rel="stylesheet" href="./src/styles/track-cards.css">
-  <link rel="stylesheet" href="./src/styles/hero.css?v=20261116-mobile-caret4">
+  <link rel="stylesheet" href="./src/styles/hero.css?v=20261116-svg-editor5">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -53,12 +53,18 @@
  <rect x="207" y="365" width="66" height="66" rx="18" fill="#183a69" stroke="#7099cf" stroke-width="3"/><rect x="223" y="381" width="34" height="34" rx="10" fill="#ffca3c" class="breath"/>
  <circle cx="76" cy="358" r="8" fill="#ef4c32"/><circle cx="404" cy="358" r="8" fill="#ffca3c"/>
  <rect x="30" y="145" width="420" height="170" rx="24" fill="#fff" stroke="#a9c3e8" stroke-width="2.5"/>
- <foreignObject x="48" y="158" width="384" height="145">
-  <div xmlns="http://www.w3.org/1999/xhtml" class="editor unified-editor">
-   <div class="editor-top"><div class="editor-lights"><i></i><i></i><i></i></div><span>loop.c</span></div>
-   <div class="code"><span class="code-row" data-code="read(input);"></span><span class="code-row" data-code="core.process();"></span><span class="code-row" data-code="write(output);"></span></div>
-  </div>
- </foreignObject>
+ <g class="editor">
+  <circle cx="52" cy="168" r="4" fill="#ef4c32"/>
+  <circle cx="66" cy="168" r="4" fill="#e7b126"/>
+  <circle cx="80" cy="168" r="4" fill="#5797f3"/>
+  <text class="editor-filename" x="432" y="174" text-anchor="end">loop.c</text>
+  <g class="code">
+   <text x="48" y="212" data-code="read(input);">read(input);</text>
+   <text x="48" y="245" data-code="core.process();">core.process();</text>
+   <text x="48" y="278" data-code="write(output);">write(output);</text>
+  </g>
+  <rect class="caret" data-code-caret x="48" y="192" width="2" height="24" visibility="hidden"/>
+ </g>
  <g fill="#537aaf"><circle cx="76" cy="315" r="5"/><circle cx="148" cy="315" r="5"/><circle cx="332" cy="315" r="5"/><circle cx="404" cy="315" r="5"/></g>
 </svg></figure>
           <div class="hero-actions"><button type="button" class="cta" data-register data-copy="register">Register ↗</button><a href="#/en/rules" data-page="rules" class="secondary-action" data-copy="explore">Explore the rules →</a></div>
