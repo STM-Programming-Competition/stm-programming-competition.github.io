@@ -1,3 +1,4 @@
+import { renderStandings } from './lib/standings.js';
 import { initHero } from './lib/hero.js';
 import { translations } from './content/locales.js';
 import { siteConfig } from './config.js';
@@ -94,8 +95,11 @@ function render() {
   $('.language').dataset.locale = route.language;
   $('.event-brand').setAttribute('aria-label', text.homeLabel);
   $('.top-partners').setAttribute('aria-label', text.partnersLabel);
-  $('.track-picker').setAttribute('aria-label', text.trackPickerLabel);
-  $('.track-picker').dataset.track = rememberedTrack;
+  for (const picker of $$('.track-picker')) {
+    picker.setAttribute('aria-label', text.trackPickerLabel);
+    picker.dataset.track = rememberedTrack;
+  }
+  if (route.page === 'results') renderStandings(rememberedTrack, text);
   $('.rules-navigation').setAttribute('aria-label', route.language === 'en' ? 'On this page' : '本页目录');
   $('.signal-art').setAttribute('aria-label', text.signalArtLabel);
   $('.activity-mark').alt = route.language === 'en' ? 'STM competition logo' : 'STM 活动标识';
@@ -112,7 +116,7 @@ function render() {
 
 function syncRoute({ initial = false } = {}) {
   const next = parseRoute(window.location.hash, route.language);
-  if (next.page === 'rules') rememberedTrack = next.track;
+  if (next.page === 'rules' || next.page === 'results') rememberedTrack = next.track;
   route = next;
   rememberLanguage();
   render();
@@ -214,12 +218,12 @@ $('.language').addEventListener('keydown', (event) => {
 });
 
 // Mirror the language selector's keyboard controls while retaining hash navigation.
-$('.track-picker').addEventListener('keydown', (event) => {
+for (const picker of $$('.track-picker')) picker.addEventListener('keydown', (event) => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   event.preventDefault();
   const track = ['ArrowLeft', 'Home'].includes(event.key) ? 'a' : 'b';
   navigate({ ...route, track });
-  $(`[data-select-track="${track}"]`).focus();
+  picker.querySelector(`[data-select-track="${track}"]`).focus();
 });
 
 /* ==========================================

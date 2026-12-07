@@ -1,5 +1,5 @@
 export const languages = ['zh', 'en'];
-export const pages = ['home', 'rules', 'about'];
+export const pages = ['home', 'rules', 'about', 'results'];
 export const sections = ['competition', 'faq', 'past'];
 
 /** Hash routes work on GitHub Pages without a server-side rewrite or a 404 fallback. */
@@ -11,7 +11,7 @@ export function parseRoute(hash, fallbackLanguage = 'en') {
   const language = languages.includes(parts[0]) ? parts[0] : fallback;
   const page = pages.includes(parts[1]) ? parts[1] : 'home';
   const params = new URLSearchParams(query);
-  const track = page === 'rules' && params.get('track') === 'b' ? 'b' : 'a';
+  const track = (page === 'rules' || page === 'results') && params.get('track') === 'b' ? 'b' : 'a';
   const section = page === 'rules' && sections.includes(params.get('section'))
     ? params.get('section') : '';
   return { language, page, track, section };
@@ -21,9 +21,9 @@ export function formatRoute({ language = 'en', page = 'home', track = 'a', secti
   const lang = languages.includes(language) ? language : 'en';
   const currentPage = pages.includes(page) ? page : 'home';
   const params = new URLSearchParams();
-  if (currentPage === 'rules') {
+  if (currentPage === 'rules' || currentPage === 'results') {
     if (track === 'b') params.set('track', 'b');
-    if (sections.includes(section)) params.set('section', section);
+    if (currentPage === 'rules' && sections.includes(section)) params.set('section', section);
   }
   const query = params.size ? `?${params}` : '';
   return `#/${lang}/${currentPage === 'home' ? '' : currentPage}${query}`;
