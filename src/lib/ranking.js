@@ -1,6 +1,6 @@
-import { standings } from '../content/standings.js';
+import { ranking } from '../content/ranking.js';
 
-const view = document.querySelector('#standings');
+const view = document.querySelector('#ranking');
 const find = selector => view.querySelector(selector);
 const regionFilter = find('select');
 function filterRows() {
@@ -10,10 +10,10 @@ function filterRows() {
 }
 regionFilter.addEventListener('change', filterRows);
 
-export function renderStandings(track, text) {
+export function renderRanking(track, text) {
   const vip = track === 'b';
   const key = vip ? 'vip' : 'ip';
-  const rows = standings[key];
+  const rows = ranking[key];
   const problems = vip ? 1 : 3;
   const heading = text.rankHeading.replace('{track}', key.toUpperCase());
   view.classList.toggle('vip', vip);

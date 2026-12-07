@@ -1,5 +1,5 @@
 // Published rank, name, region, problem scores and total, in display order.
-export const standings = {
+export const ranking = {
   ip: [
     [1, "Xu Ruicheng", "chengdu", "10,000", "9,893.4", "9,545.69", "29,439.09"],
     [2, "Liu Xialin", "hainan", "10,000", "8,462.88", "1,700", "20,162.88"],

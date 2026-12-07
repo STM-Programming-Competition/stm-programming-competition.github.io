@@ -1,4 +1,4 @@
-import { renderStandings } from './lib/standings.js';
+import { renderRanking } from './lib/ranking.js';
 import { initHero } from './lib/hero.js';
 import { translations } from './content/locales.js';
 import { siteConfig } from './config.js';
@@ -99,7 +99,7 @@ function render() {
     picker.setAttribute('aria-label', text.trackPickerLabel);
     picker.dataset.track = rememberedTrack;
   }
-  if (route.page === 'results') renderStandings(rememberedTrack, text);
+  if (route.page === 'results') renderRanking(rememberedTrack, text);
   $('.rules-navigation').setAttribute('aria-label', route.language === 'en' ? 'On this page' : '本页目录');
   $('.signal-art').setAttribute('aria-label', text.signalArtLabel);
   $('.activity-mark').alt = route.language === 'en' ? 'STM competition logo' : 'STM 活动标识';

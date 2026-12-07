@@ -155,7 +155,7 @@ export const translations = {
     "shangyouName": "周上佑 (Robby)"
   },
   "en": {
-    "pageTitleResults": "Standings",
+    "pageTitleResults": "Ranking",
     "rankSeason": "2026 PROGRAMMING COMPETITION",
     "rank": "Rank",
     "rankName": "Name",
@@ -171,7 +171,7 @@ export const translations = {
     "rankGold": "Gold",
     "rankSilver": "Silver",
     "rankBronze": "Bronze",
-    "rankHeading": "{track} Track Standings",
+    "rankHeading": "{track} Track Ranking",
     "rankCount": "{n} ranked participants",
     "rankProblem": "Problem {n}",
     "rankProblems": "{n} problems",

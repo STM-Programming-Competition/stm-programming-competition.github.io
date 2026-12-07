@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./src/styles/track-cards.css">
   <link rel="stylesheet" href="./src/styles/hero.css?v=20261116-svg-editor5">
   <script type="module" src="./src/main.js"></script>
-  <link rel="stylesheet" href="./src/styles/standings.css">
+  <link rel="stylesheet" href="./src/styles/ranking.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-copy="skip">Skip to main content</a>
@@ -23,7 +23,7 @@
 <header class="site-header">
       <a href="#/en/" data-page="home" class="event-brand cursor-interaction" aria-label="ST home"><img data-asset="event-logo" alt="ST Programming Competition logo" class="activity-mark" src="./src/assets/logos/logo.svg" width="320" height="272" decoding="async"><span>STMicroelectronics<span class="brand-sub" lang="en">Programming Competition</span></span></a>
       <button type="button" class="menu-button cursor-interaction" aria-expanded="false" aria-controls="primary-nav" data-menu data-copy="menu">Menu</button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="#/en/" data-page="home" class="cursor-interaction" data-copy="home">Home</a><a href="#/en/rules" data-page="rules" class="cursor-interaction" data-copy="rules">Rules</a><a href="#/en/about" data-page="about" class="cursor-interaction" data-copy="about">About</a><a href="#/en/results" data-page="results" class="cursor-interaction" data-copy="pageTitleResults">Standings</a></nav>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="#/en/" data-page="home" class="cursor-interaction" data-copy="home">Home</a><a href="#/en/rules" data-page="rules" class="cursor-interaction" data-copy="rules">Rules</a><a href="#/en/about" data-page="about" class="cursor-interaction" data-copy="about">About</a><a href="#/en/results" data-page="results" class="cursor-interaction" data-copy="pageTitleResults">Ranking</a></nav>
       <div class="language" role="group" aria-label="Language" data-locale="en"><span class="language-thumb" aria-hidden="true"></span><button type="button" data-language="zh" aria-pressed="false" class="cursor-interaction" lang="en">中文</button><button type="button" data-language="en" aria-pressed="true" class="cursor-interaction" lang="en">EN</button></div>
       <button class="register-button cursor-interaction" type="button" data-register data-copy="register">Register ↗</button>
     </header>
@@ -293,8 +293,8 @@
 
       </article>
       <article data-screen="results" hidden>
-        <div id="standings">
-          <section class="standings-card"><img class="reactor" alt=""><div class="standings-caption">
+        <div id="ranking">
+          <section class="ranking-card"><img class="reactor" alt=""><div class="ranking-caption">
             <p class="season" data-copy="rankSeason"></p><h1></h1><p class="stats"><span></span><i></i><span></span></p>
           </div></section>
           <div class="tools"><div class="track-picker" role="group" aria-label="Choose a track" data-track="a"><span class="track-picker-thumb" aria-hidden="true"></span><button type="button" data-select-track="a" aria-pressed="true" class="cursor-interaction" data-copy="trackA">The IP Track</button><button type="button" data-select-track="b" aria-pressed="false" class="cursor-interaction" data-copy="trackB">The VIP Track</button></div>
